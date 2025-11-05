@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網頁排版</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #fff;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    .navbar {
+      background-color: #f8f9fa;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .content-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+    .article-content {
+      flex: 3;
+      min-width: 60%;
+    }
+    .sidebar {
+      flex: 1;
+      position: sticky;
+      top: 80px;
+      height: fit-content;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .sidebar h5 {
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid #ddd;
+      color: #555;
+      text-align: right; /* 向右靠齊 */
+      margin-top: 50px;
+    }
+
+    /* 🟦 返回頂端按鈕樣式 */
+    #ast-scroll-top {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      width: 50px;
+      height: 50px;
+      background-color: #007bff;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #ast-scroll-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #ast-scroll-top:hover {
+      background-color: #0056b3;
+      transform: scale(1.1);
+    }
+    #ast-scroll-top svg {
+      width: 22px;
+      height: 22px;
+      transition: transform 0.4s ease;
+    }
+    #ast-scroll-top:hover svg {
+      transform: rotate(-180deg);
+    }
+    @media (max-width: 992px) {
+      .content-wrapper {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 導覽列 -->
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">網站標題</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#">選單1</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">選單2</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">選單3</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">選單4</a></li>
+      </ul>
+      <button class="btn btn-primary">按鈕</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 主內容 -->
+<div class="content-wrapper container">
+  <!-- 左側：文章內容 -->
+  <div class="article-content">
+    <!-- 放你主要內容 -->
+  </div>
+
+  <!-- 右側：章節導覽 -->
+  <div class="sidebar">
+    <h5>章節導覽</h5>
+    <ul class="list-unstyled">
+      <li><a href="#">章節1</a></li>
+      <li><a href="#">章節2</a></li>
+      <li><a href="#">章節3</a></li>
+      <li><a href="#">章節4</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 頁尾 -->
+<footer>
+  <span id="datetime"></span>
+</footer>
+
+<!-- 🟦 浮動返回頂端按鈕 -->
+<div id="ast-scroll-top" tabindex="0" aria-label="返回頂端">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // 即時更新日期與時間
+    function updateDateTime() {
+      const now = new Date();
+      const formatted = now.toLocaleString('zh-TW', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('datetime').textContent = formatted;
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime(); // 初始執行一次
+</script>
+<script>
+  const scrollBtn = document.getElementById("ast-scroll-top");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 250) scrollBtn.classList.add("show");
+    else scrollBtn.classList.remove("show");
+  });
+  scrollBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+
+</body>
+</html>
